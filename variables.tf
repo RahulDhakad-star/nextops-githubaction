@@ -27,3 +27,20 @@ variable "subnet_address_prefixes" {
   description = "Subnet ka address prefix"
   type        = list(string)
 }
+
+variable "storage_account_prefix" {
+  description = "Storage account ka prefix (sirf lowercase letters aur numbers, bina hyphen ke)"
+  type        = string
+}
+
+variable "account_tier" {
+  description = "Storage account tier (Standard ya Premium)"
+  type        = string
+  default     = "Standard"
+}
+
+variable "account_replication_type" {
+  description = "Storage replication type (LRS, GRS, RAGRS, ZRS)"
+  type        = string
+  default     = "LRS"
+}
