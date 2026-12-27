@@ -68,6 +68,7 @@ jobs:
     defaults:
       run:
         shell: bash
+        working-directory: env/preproduction
 
     steps:
     # Checkout the repository to the GitHub Actions runner
