@@ -7,9 +7,9 @@ output "key_vault_uri" {
   value = module.key_vault.key_vault_uri
 }
 
-output "load_balancer_public_ip" {
-  description = "Traffic access karne ke liye Load Balancer ka Public IP"
-  value       = module.load_balancer.lb_public_ip
+output "load_balancer_public_ips" {
+  description = "Frontend aur Backend ke alag-alag Load Balancer Public IPs"
+  value       = module.load_balancer.lb_public_ips
 }
 
 output "vm_private_ips" {

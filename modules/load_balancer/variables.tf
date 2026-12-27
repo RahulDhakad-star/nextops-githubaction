@@ -13,20 +13,17 @@ variable "resource_group_name" {
   type        = string
 }
 
-variable "frontend_port" {
-  description = "Load Balancer frontend port"
-  type        = number
-  default     = 80
-}
-
-variable "backend_port" {
-  description = "Load Balancer backend port"
-  type        = number
-  default     = 80
+variable "lb_pools" {
+  description = "Alag-alag backend pools + unke dedicated Public IP aur ports (for_each)"
+  type = map(object({
+    vm_key        = string
+    frontend_port = number
+    backend_port  = number
+  }))
 }
 
 variable "backend_nic_ids" {
-  description = "VM NICs ka map jo LB backend pool me add hongi (for_each ke liye)"
+  description = "VM module se aaye hue NIC details ka map"
   type = map(object({
     nic_id                = string
     ip_configuration_name = string

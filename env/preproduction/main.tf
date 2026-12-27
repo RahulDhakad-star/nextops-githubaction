@@ -46,8 +46,7 @@ module "load_balancer" {
   lb_name             = var.lb_name
   location            = module.resource_group.location
   resource_group_name = module.resource_group.name
-  frontend_port       = var.lb_frontend_port
-  backend_port        = var.lb_backend_port
+  lb_pools            = var.lb_pools
   backend_nic_ids     = module.vms.nic_info
   tags                = var.tags
 }

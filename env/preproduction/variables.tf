@@ -51,14 +51,12 @@ variable "lb_name" {
   type = string
 }
 
-variable "lb_frontend_port" {
-  type    = number
-  default = 80
-}
-
-variable "lb_backend_port" {
-  type    = number
-  default = 80
+variable "lb_pools" {
+  type = map(object({
+    vm_key        = string
+    frontend_port = number
+    backend_port  = number
+  }))
 }
 
 variable "bastion_name" {

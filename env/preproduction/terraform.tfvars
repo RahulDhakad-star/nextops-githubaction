@@ -51,9 +51,20 @@ vms = {
   }
 }
 
-lb_name          = "lb-preprod"
-lb_frontend_port = 80
-lb_backend_port  = 80
+lb_name = "lb-preprod"
+
+lb_pools = {
+  frontend = {
+    vm_key        = "frontend"
+    frontend_port = 80
+    backend_port  = 80
+  }
+  backend = {
+    vm_key        = "backend"
+    frontend_port = 8080
+    backend_port  = 8080
+  }
+}
 
 bastion_name = "bastion-preprod"
 

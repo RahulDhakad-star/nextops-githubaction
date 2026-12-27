@@ -34,6 +34,18 @@ resource "azurerm_network_security_group" "app_nsg" {
   }
 
   security_rule {
+    name                       = "Allow-Backend-8080"
+    priority                   = 105
+    direction                  = "Inbound"
+    access                     = "Allow"
+    protocol                   = "Tcp"
+    source_port_range          = "*"
+    destination_port_range     = "8080"
+    source_address_prefix      = "*"
+    destination_address_prefix = "*"
+  }
+
+  security_rule {
     name                       = "Allow-SSH-From-VNet"
     priority                   = 110
     direction                  = "Inbound"
